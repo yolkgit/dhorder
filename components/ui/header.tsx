@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useSession, signOut } from 'next-auth/react';
-import { LogOut, User, Package, Settings } from 'lucide-react';
+import { LogOut, User, Package, Settings, BarChart3 } from 'lucide-react';
 import { Button } from './button';
 import { useRouter } from 'next/navigation';
 import { toast } from 'sonner';
@@ -46,6 +46,13 @@ export function Header() {
                   <Settings className="h-4 w-4 mr-1" />
                   관리자
                 </Link>
+              )}
+              {session.user?.role === 'ADMIN' && (
+                // 대시보드는 라우트 핸들러가 내보내는 독립 HTML이라 Link 대신 일반 링크로 이동한다
+                <a href="/dashboard" className="text-gray-600 hover:text-gray-900 px-2 py-1 rounded-md hover:bg-gray-100 transition-colors flex items-center">
+                  <BarChart3 className="h-4 w-4 mr-1" />
+                  영업 대시보드
+                </a>
               )}
             </nav>
           )}

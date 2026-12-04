@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>다현산업 영업 현황</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 영업본부 상황판. 숫자가 먼저, 판단이 바로 아래. 신문 그래픽 데스크처럼 단정하게
+   IDEA: 도로 위 차선 표시 — 아스팔트 바탕에 노란 차선이 기준선(계획)을 긋는다
+   PICTURE: 지점별 '계획 차선' 막대 — 회색 계획 바 위에 실적 바, 노란 눈금이 목표선
+   COLOUR/TYPE: 아스팔트 #1F2226, 차선 노랑 #F2B705, 강철 파랑 #3A6EA5, 얼음 #8CC4E3 / Noto Sans KR
+   LAYOUT: 어두운 머리띠(제목·핵심수치·내보내기) → 고정 탭 → 섹션별 띠, 1240px */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15171a);--bg2:light-dark(#f3f4f6,#1f2226);--ink:light-dark(#1f2226,#eceef1);--mute:light-dark(#6b7079,#9aa0a8);--line:light-dark(#e2e4e8,#30343a);--asph:#1f2226;--char:#2e3440;--yel:#f2b705;--blue:light-dark(#3a6ea5,#5d93cc);--ice:#8cc4e3;--red:light-dark(#c63d3d,#ef6b6b);--grn:light-dark(#2e8b57,#53b884);--pale:light-dark(#fff4cc,#3a3214)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;font-variant-numeric:tabular-nums}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+h2{font-size:clamp(22px,2.6vw,30px);line-height:1.2;margin:0 0 6px;text-wrap:balance;font-weight:700;word-break:keep-all}
+h3{font-size:17px;margin:0 0 10px;font-weight:700}
+.sub{color:var(--mute);margin:0 0 22px;font-size:15px}
+button,select,input{font:inherit;font-size:16px}
+.btn{min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;font-weight:500}
+.btn:focus-visible,select:focus-visible,input:focus-visible,.chip:focus-visible,.tabs a:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media print{@page{size:A4 landscape;margin:10mm}.nav,.acts,#s-data,.tip,#msg,footer{display:none!important}.sec{break-inside:avoid;page-break-after:always;padding:12px 0}.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{font-size:12px}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--asph);color:#eceef1;padding:28px 0 30px}
+.hero .top{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+.logo{background:#fff;border-radius:10px;padding:8px 12px;display:inline-flex}
+.logo img{height:26px;display:block}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+.btn.y{background:var(--yel);color:#1f2226;border-color:var(--yel);font-weight:700}
+.btn.d{background:#2e3440;color:#eceef1;border-color:#3d4450}
+.hero h1{font-size:clamp(28px,4vw,46px);line-height:1.08;margin:22px 0 8px;font-weight:900;text-wrap:balance;max-width:980px;word-break:keep-all}
+.hero .lede{color:#b9c0c9;margin:0 0 22px;max-width:760px}
+.status{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14px;color:#b9c0c9;margin-bottom:22px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#8a8f98;margin-right:6px;vertical-align:1px}
+.dot.live{background:#53b884;box-shadow:0 0 0 4px #53b88433}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px}
+.kpi{background:#2a2e35;border-radius:12px;padding:16px 18px}
+.kpi b{display:block;font-size:clamp(22px,2.2vw,28px);line-height:1.15;font-weight:900;white-space:nowrap}
+.kpi span{font-size:13px;color:#b9c0c9}
+.kpi i{font-style:normal;font-size:13px;font-weight:700}
+@media(min-width:1100px){.kpis{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.up{color:#53b884}.dn{color:#ef6b6b}
+.msg{margin-top:12px;font-size:14px;color:#ffd560;min-height:1.4em}
+</style>
+<header class="hero" id="top">
+ <div class="wrap">
+  <div class="top">
+   <span class="logo"><img alt="(주)다현산업" src="data:image/png;base64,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"></span>
+   <div class="acts">
+    <button class="btn y" id="bPpt" type="button">PPT 다운로드</button>
+    <button class="btn d" id="bPdf" type="button">인쇄용 PDF</button>
+    <button class="btn d" id="bPrint" type="button">인쇄</button>
+    <a class="btn d" href="/orders" style="display:inline-flex;align-items:center;text-decoration:none">주문관리로</a>
+   </div>
+  </div>
+  <h1 id="headline">2026 영업 실적 결산과 2027 사업계획</h1>
+  <p class="lede" id="lede">주문관리 시스템에서 주문을 불러오는 중입니다.</p>
+  <div class="status"><span><span class="dot" id="sDot"></span><span id="sSrc">데이터 준비 중</span></span><span id="sTime"></span><span id="sRows"></span><label style="display:inline-flex;gap:6px;align-items:center">연도 <select id="selYear" aria-label="연도 선택" style="min-height:32px;border-radius:8px;border:1px solid #3d4450;background:#2a2e35;color:#eceef1;padding:0 8px;font-size:14px"></select></label></div>
+  <div class="kpis" id="kpis"></div>
+  <div class="msg" id="msg" role="status"></div>
+ </div>
+</header>
+
+<style>
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs{display:flex;gap:4px;overflow-x:auto;padding:8px 0;scrollbar-width:none}
+.tabs a{flex:none;padding:10px 14px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:15px;font-weight:500}
+.tabs a:hover{background:var(--bg2)}
+.fbar{display:flex;flex-wrap:wrap;gap:6px;padding:0 0 10px;align-items:center}
+.fbar small{color:var(--mute);margin-right:4px}
+.chip{min-height:36px;padding:0 14px;border-radius:18px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;font-size:14px}
+.chip[aria-pressed=true]{background:var(--asph);color:#fff;border-color:var(--asph)}
+:root[data-theme=dark] .chip[aria-pressed=true]{background:var(--yel);color:#1f2226;border-color:var(--yel)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .chip[aria-pressed=true]{background:var(--yel);color:#1f2226;border-color:var(--yel)}}
+@media(max-width:900px){.nav{position:static}}
+</style>
+<nav class="nav" aria-label="섹션">
+ <div class="wrap">
+  <div class="tabs scroll">
+   <a href="#s-branch">지점</a><a href="#s-month">월별</a><a href="#s-mix">채널·품목</a><a href="#s-cust">거래처</a><a href="#s-snow">제설제</a><a href="#s-plan">2027 계획</a><a href="#s-data">기준값</a>
+  </div>
+  <div class="fbar" id="fbar"><small>지점 보기</small></div>
+ </div>
+</nav>
+
+<style>
+.sec{padding:clamp(30px,4vw,56px) 0;border-bottom:1px solid var(--line)}
+.sec.alt{background:var(--bg2)}
+.grid2{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px}
+.grid2.wide{grid-template-columns:minmax(0,1fr) minmax(0,1.45fr)}
+#tMix td.l{white-space:nowrap}
+@media(max-width:860px){.grid2,.grid2.wide{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:20px}
+.sec.alt .card{border-color:transparent}
+.lane{display:grid;grid-template-columns:4.5em minmax(0,1fr) 6.2em;gap:10px;align-items:center;margin:14px 0}
+.lane .nm{font-weight:700}
+.track{position:relative;height:30px;background:var(--bg2);border-radius:6px}
+.sec.alt .track{background:var(--line)}
+.fill{position:absolute;left:0;top:0;bottom:0;background:var(--char);border-radius:6px}
+:root[data-theme=dark] .fill{background:#5b6573}
+.fill.est{background:repeating-linear-gradient(135deg,#8a8f98 0 4px,transparent 4px 8px);opacity:.7}
+.tick{position:absolute;top:-5px;bottom:-5px;width:3px;background:var(--yel);border-radius:2px}
+.tick.t27{background:var(--blue)}
+.lane .pc{text-align:right;font-weight:700;white-space:nowrap}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute);margin-top:6px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{background:var(--asph);color:#fff;font-weight:500;padding:9px 8px;text-align:center;white-space:nowrap}
+td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+td.l{text-align:left;white-space:normal}td.c{text-align:center}
+tr.tot td{background:var(--pale);font-weight:700}
+.g{color:var(--grn);font-weight:700}.r{color:var(--red);font-weight:700}
+.scroll{overflow-x:auto}
+.note{font-size:13px;color:var(--mute);margin-top:12px}
+.fig{position:relative;min-height:320px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.tip{position:absolute;pointer-events:none;background:var(--asph);color:#fff;font-size:13px;padding:6px 9px;border-radius:6px;white-space:nowrap;display:none;z-index:2}
+.callout{background:var(--pale);border-radius:12px;padding:14px 16px;font-size:15px;margin-top:16px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.lane{grid-template-columns:3.6em minmax(0,1fr) 5em}}
+</style>
+<main>
+<section class="sec" id="s-branch"><div class="wrap">
+ <h2 id="hBranch">지점별 계획 대비 실적</h2>
+ <p class="sub" id="pBranch"></p>
+ <div class="grid2">
+  <div class="card"><h3>계획 차선</h3><div id="lanes"></div>
+   <div class="legend"><span><i style="background:var(--char)"></i>실적</span><span><i style="background:#8a8f98;opacity:.6"></i>연말 추정분</span><span><i style="background:var(--yel)"></i>올해 계획</span><span><i style="background:var(--blue)"></i>내년 목표</span></div></div>
+  <div class="card scroll"><table class="stack" id="tBranch"></table><p class="note" id="nBranch"></p></div>
+ </div>
+ <div class="card" style="margin-top:24px"><div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between"><h3 style="margin:0">지점 상세</h3><select id="selBr" aria-label="지점 선택" style="min-height:44px;border-radius:10px;border:1px solid var(--line);padding:0 12px;background:var(--bg);color:var(--ink)"></select></div>
+  <div class="grid2" style="margin-top:14px"><div><div class="fig" id="figBr" style="min-height:260px"></div></div><div class="scroll"><table class="stack" id="tBrTop"></table></div></div>
+  <p class="note" id="nBr"></p></div>
+</div></section>
+
+<section class="sec alt" id="s-month"><div class="wrap">
+ <h2 id="hMonth">월별 판매 흐름</h2>
+ <p class="sub" id="pMonth"></p>
+ <div class="grid2">
+  <div class="card"><h3>월별 판매량 (포)</h3><div class="fig" id="figMon"></div><div class="legend" id="lgMon"></div></div>
+  <div class="card"><h3>누적 진도 — 실적 vs 계획</h3><div class="fig" id="figCum"></div><div class="legend"><span><i style="background:var(--char)"></i>누적 실적</span><span><i style="background:var(--yel)"></i>계획 누적(월 균등)</span></div><p class="note" id="nCum"></p></div>
+ </div>
+</div></section>
+
+<section class="sec" id="s-mix"><div class="wrap">
+ <h2 id="hMix">채널과 품목 구성</h2>
+ <p class="sub">관급·사급은 하차지 이름(시·구·군청, 국토관리사무소, 건설본부 등)으로 추정한 값입니다. 업체를 거친 관급 납품은 사급으로 잡힐 수 있습니다.</p>
+ <div class="grid2 wide">
+  <div class="card"><h3>지점별 관급 · 사급 · 수출</h3><div id="chBars"></div><div class="legend"><span><i style="background:var(--blue)"></i>관급</span><span><i style="background:var(--yel)"></i>사급</span><span><i style="background:var(--asph);outline:1px solid #888"></i>수출</span></div></div>
+  <div class="card scroll"><h3>품목 × 지점 (포)</h3><table id="tMix"></table></div>
+ </div>
+</div></section>
+
+<section class="sec alt" id="s-cust"><div class="wrap">
+ <h2 id="hCust">거래처 점검</h2>
+ <p class="sub" id="pCust"></p>
+ <div class="grid2">
+  <div class="card scroll"><div style="display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap"><h3 style="margin:0">상위 거래처</h3><input id="q" type="search" placeholder="거래처 검색" style="min-height:44px;border-radius:10px;border:1px solid var(--line);padding:0 12px;background:var(--bg);color:var(--ink);width:min(220px,100%)"></div><table class="stack" id="tCust" style="margin-top:12px"></table></div>
+  <div>
+   <div class="card"><h3>휴면 경보 <small style="font-weight:400;color:var(--mute)" id="dormRule"></small></h3><div class="scroll"><table class="stack" id="tDorm"></table></div></div>
+   <div class="card" style="margin-top:16px"><h3>신규 거래처 <small style="font-weight:400;color:var(--mute)">(최근 90일 첫 주문)</small></h3><div class="scroll"><table class="stack" id="tNew"></table></div></div>
+  </div>
+ </div>
+</div></section>
+
+<section class="sec" id="s-snow"><div class="wrap">
+ <h2 id="hSnow">친환경 제설제</h2>
+ <p class="sub" id="pSnow"></p>
+ <div class="grid2">
+  <div class="card"><h3>누적 주문 (톤)</h3><div class="fig" id="figSnow" style="min-height:280px"></div><div id="snowSpec" style="margin-top:12px"></div></div>
+  <div class="card scroll"><h3>수요기관</h3><table class="stack" id="tSnow"></table></div>
+ </div>
+</div></section>
+
+<section class="sec alt" id="s-plan"><div class="wrap">
+ <h2 id="hPlan">2027 사업계획</h2>
+ <p class="sub">목표는 직접 고칠 수 있고, 고친 값은 이 브라우저에 저장되어 화면과 PPT에 그대로 반영됩니다.</p>
+ <div class="grid2">
+  <div class="card scroll"><h3>지점별 도로보수재 목표</h3><table id="tPlan"></table><p class="note" id="nPlan"></p></div>
+  <div class="card"><h3>3대 목표</h3><div id="goals"></div>
+   <div class="callout" id="diag"></div></div>
+ </div>
+</div></section>
+
+<section class="sec" id="s-data"><div class="wrap">
+ <h2>데이터와 기준값</h2>
+ <p class="sub">이 화면은 주문관리 시스템의 주문을 바로 읽습니다. 주문이 등록·수정·삭제되면 몇 초 안에 다시 계산하고, 연결이 끊겨도 1분마다 다시 읽습니다.</p>
+ <div class="card"><h3>연결 상태</h3><p id="liveMsg" style="margin:0;font-size:15px">연결 중…</p>
+  <p class="note">관급·사급은 하차지 이름으로 추정합니다. 수치는 수량(포) 기준이며 단가 항목이 없어 매출액은 계산하지 않습니다. 연락처·주소·메모는 이 화면으로 가져오지 않습니다.</p></div>
+ <details class="card" style="margin-top:20px"><summary style="cursor:pointer;font-weight:700;min-height:28px">기준값 편집 (과거 실적 · 올해 계획 · 내년 목표 · 휴면 기준)</summary>
+  <p class="note">기준값은 이 브라우저에 저장됩니다. 다른 컴퓨터에서는 기본값으로 보입니다.</p>
+  <div id="confForm" style="margin-top:14px"></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn y" id="bConf" type="button">저장하고 다시 계산</button><button class="btn" id="bConfReset" type="button">기본값으로</button></div>
+ </details>
+</div></section>
+</main>
+<div class="tip" id="tip"></div>
+<footer class="wrap" style="padding:24px max(4vw,16px);font-size:13px;color:var(--mute)">(주)다현산업 영업본부 · 수치는 주문목록 수량(포) 기준이며 매출액이 아닙니다.</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const f=n=>Math.round(n).toLocaleString('ko-KR');
+const pc=(a,b)=>b?Math.round(a/b*1000)/10:0;
+const chg=(a,b)=>{if(!b)return'—';const v=Math.round((a/b-1)*1000)/10;return(v>0?'+':'')+v+'%'};
+const BR=['본사','경기지점','충청지점','경상지점','서인지점'];
+const BN={'본사':'본사','경기지점':'경기','충청지점':'충청','경상지점':'경상','서인지점':'서인'};
+const BC={'본사':'#f2b705','경기지점':'#2e3440','충청지점':'#8cc4e3','경상지점':'#3a6ea5','서인지점':'#8a8f98'};
+const GOV=/시청|구청|군청|도청|건설본부|국토관리|사업소|시설공단|도로공사|출장소|행정복지|주민센터|읍사무소|면사무소|도로과|공단|교육청|부대|사단|도로관리|시설관리/;
+const EXP=/쿠웨이트|몽골|수출/;
+const DEF={year:0,
+ hist:{2019:343741,2020:393920,2021:453314,2022:503022,2023:612201,2024:762030,2025:635882},
+ p25:{'본사':133248,'경기지점':202146,'충청지점':63853,'경상지점':197127,'서인지점':39508},
+ c25:{'본사':[85593,41255,6400],'경기지점':[73877,128269,0],'충청지점':[27779,36074,0],'경상지점':[120604,76523,0],'서인지점':[38908,600,0]},
+ p26:{'본사':150000,'경기지점':250000,'충청지점':80000,'경상지점':220000,'서인지점':50000},
+ t27:{'본사':100000,'경기지점':195000,'충청지점':80000,'경상지점':225000,'서인지점':50000},
+ snowPlan:600,snow27:1200,primer27:600000,dormDays:90,dormMin:1000};
+const store={get(k){try{return JSON.parse(localStorage.getItem('dh_'+k))}catch(e){return null}},set(k,v){try{localStorage.setItem('dh_'+k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem('dh_'+k)}catch(e){}}};
+let CONF=Object.assign(structuredClone(DEF),store.get('conf')||{});
+let SRC={kind:'system',label:'주문관리 시스템',at:null,live:false};
+let RAW=null,M=null,FILTER='전체';
+const today=(()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')})();
+const msg=t=>{$('#msg').textContent=t||''};
+
+/* ---------- 파싱 ---------- */
+function pDate(v){
+ if(v==null||v==='')return null;
+ if(typeof v==='number'&&v>20000){const d=new Date(Math.round((v-25569)*864e5));return d.toISOString().slice(0,10)}
+ const s=String(v).trim();let m=s.match(/(\d{4})\D+(\d{1,2})\D+(\d{1,2})/);
+ if(m)return m[1]+'-'+m[2].padStart(2,'0')+'-'+m[3].padStart(2,'0');
+ m=s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{2,4})$/);if(m){const y=m[3].length==2?'20'+m[3]:m[3];return y+'-'+m[1].padStart(2,'0')+'-'+m[2].padStart(2,'0')}
+ return null}
+function cat(p){if(/^DHECO/i.test(p))return'snow';if(/유화제|프라이머/.test(p))return'primer';if(/RPM BAND|온장고/i.test(p))return'etc';return'road'}
+function kg(p){const m=p.match(/(\d+(?:\.\d+)?)\s*kg/i);if(m)return+m[1];if(/1\s*ton/i.test(p))return 1000;return 0}
+function parseAOA(aoa){
+ let h=-1;for(let i=0;i<Math.min(aoa.length,15);i++){const r=(aoa[i]||[]).map(x=>String(x??'').trim());if(r.includes('품목')&&r.includes('수량')){h=i;break}}
+ if(h<0)throw new Error('머리행(품목·수량)을 찾지 못했습니다');
+ const H=aoa[h].map(x=>String(x??'').trim());const ix=n=>H.indexOf(n);
+ const I={no:ix('주문번호'),d:ix('납품일자'),br:ix('지점명'),site:ix('하차지'),prod:ix('품목'),qty:ix('수량')};
+ if(I.d<0||I.br<0||I.prod<0||I.qty<0)throw new Error('필요한 열(납품일자·지점명·품목·수량)이 없습니다');
+ const out=[];let last={};
+ for(let i=h+1;i<aoa.length;i++){const r=aoa[i]||[];const g=k=>I[k]<0?'':String(r[I[k]]??'').trim();
+  const prod=g('prod');const qty=parseFloat(g('qty').replace(/,/g,''));if(!prod||!isFinite(qty))continue;
+  const no=g('no'),dRaw=I.d<0?'':r[I.d];const d=pDate(typeof dRaw==='number'?dRaw:String(dRaw??''));
+  if(no||d){last={no,d,br:g('br'),site:g('site')}}
+  const o={no:last.no,d:last.d,br:last.br.trim(),site:last.site.trim(),prod,qty};if(!o.d)continue;
+  o.y=+o.d.slice(0,4);o.m=+o.d.slice(5,7);o.cat=cat(prod);o.kg=kg(prod);o.ton=o.qty*o.kg/1000;
+  o.ch=EXP.test(o.site)?'수출':GOV.test(o.site)?'관급':'사급';out.push(o)}
+ return out}
+
+/* ---------- 계산 ---------- */
+function compute(rows){
+ const yrs={};rows.forEach(r=>yrs[r.y]=(yrs[r.y]||0)+1);
+ const year=CONF.year||+Object.keys(yrs).sort((a,b)=>yrs[b]-yrs[a])[0];
+ const Y=rows.filter(r=>r.y===year);const road=Y.filter(r=>r.cat==='road');
+ const ty=+today.slice(0,4),tm=+today.slice(5,7);const cur=ty===year?tm:(ty>year?13:0);
+ const mon={},ytd={},est={},booked={};
+ BR.forEach(b=>{mon[b]=Array(12).fill(0);ytd[b]=0;booked[b]=0});
+ road.forEach(r=>{if(!mon[r.br])return;mon[r.br][r.m-1]+=r.qty;ytd[r.br]+=r.qty;if(r.d>today)booked[r.br]+=r.qty});
+ const estMon={};
+ BR.forEach(b=>{const a=mon[b];const done=i=>i+1<cur;const avg=(()=>{const v=a.filter((x,i)=>done(i));return v.length?v.reduce((p,c)=>p+c,0)/v.length:0})();
+  estMon[b]=a.map((v,i)=>{if(i+1<cur)return v;const nb=[i-1,(i+1)%12].filter(j=>j>=0&&done(j)).map(j=>a[j]);const px=nb.length?Math.round(nb.reduce((p,c)=>p+c,0)/nb.length/10)*10:Math.round(avg);return Math.max(v,px)});
+  est[b]=estMon[b].reduce((p,c)=>p+c,0)});
+ const sum=o=>BR.reduce((p,b)=>p+o[b],0);
+ const ch={};BR.forEach(b=>ch[b]={관급:0,사급:0,수출:0});road.forEach(r=>{if(ch[r.br])ch[r.br][r.ch]+=r.qty});
+ const prod={},pxb={};road.forEach(r=>{prod[r.prod]=(prod[r.prod]||0)+r.qty;(pxb[r.prod]=pxb[r.prod]||{})[r.br]=(pxb[r.prod][r.br]||0)+r.qty});
+ const cu={};road.forEach(r=>{const k=r.site;const c=cu[k]=cu[k]||{site:k,br:r.br,qty:0,orders:new Set(),first:r.d,last:r.d,ch:r.ch};c.qty+=r.qty;c.orders.add(r.no||r.d);if(r.d<c.first)c.first=r.d;if(r.d>c.last)c.last=r.d});
+ const cust=Object.values(cu).map(c=>({...c,n:c.orders.size})).sort((a,b)=>b.qty-a.qty);
+ const cut=new Date(today);cut.setDate(cut.getDate()-CONF.dormDays);const cutS=cut.toISOString().slice(0,10);
+ const c90=new Date(today);c90.setDate(c90.getDate()-90);const c90S=c90.toISOString().slice(0,10);
+ const dorm=cust.filter(c=>c.last<cutS&&c.qty>=CONF.dormMin).sort((a,b)=>b.qty-a.qty);
+ const nw=cust.filter(c=>c.first>=c90S).sort((a,b)=>b.qty-a.qty);
+ const custBr={},ordBr={};BR.forEach(b=>{custBr[b]=new Set();ordBr[b]=new Set()});road.forEach(r=>{if(custBr[r.br]){custBr[r.br].add(r.site);ordBr[r.br].add(r.no||r.d+r.site)}});
+ const snow=Y.filter(r=>r.cat==='snow');const sTon=snow.reduce((p,r)=>p+r.ton,0);
+ const sSpec={},sSite={};snow.forEach(r=>{sSpec[r.prod]=(sSpec[r.prod]||0)+r.ton;const s=sSite[r.site]=sSite[r.site]||{site:r.site,ton:0,d:r.d,br:r.br};s.ton+=r.ton;if(r.d<s.d)s.d=r.d});
+ const sDays={};snow.forEach(r=>sDays[r.d]=(sDays[r.d]||0)+r.ton);
+ let acc=0;const sCum=Object.keys(sDays).sort().map(d=>({d,v:acc+=sDays[d]}));
+ const primer=Y.filter(r=>r.cat==='primer').reduce((p,r)=>p+r.qty,0);
+ return {year,cur,mon,estMon,ytd,est,booked,ytdT:sum(ytd),estT:sum(est),bookedT:sum(booked),ch,prod,pxb,cust,dorm,nw,
+  custN:BR.reduce((o,b)=>(o[b]=custBr[b].size,o),{}),ordN:BR.reduce((o,b)=>(o[b]=ordBr[b].size,o),{}),custT:new Set(road.map(r=>r.site)).size,ordT:new Set(road.map(r=>r.no||r.d+r.site)).size,
+  snowN:new Set(snow.map(r=>r.no||r.d+r.site)).size,snowSites:Object.keys(sSite).length,sTon,sSpec,sSite:Object.values(sSite).sort((a,b)=>b.ton-a.ton),sCum,sFirst:sCum[0]?.d,primer,
+  p26T:sum(CONF.p26),p25T:sum(CONF.p25),t27T:sum(CONF.t27),rows:Y.length,last:Y.reduce((p,r)=>r.d>p?r.d:p,'')}}
+
+/* ---------- 그리기 ---------- */
+const DRAW=[];const ro=new ResizeObserver(()=>DRAW.forEach(fn=>fn()));
+function fig(id,fn){const el=$(id);el.innerHTML='';const s=document.createElementNS('http://www.w3.org/2000/svg','svg');el.appendChild(s);const run=()=>{try{fn(s,s.clientWidth,s.clientHeight)}catch(e){console.error(e)}};DRAW.push(run);ro.observe(el);run()}
+const tip=$('#tip');
+function tipOn(e,t){tip.textContent=t;tip.style.display='block';const x=Math.min(e.pageX+12,document.documentElement.scrollWidth-tip.offsetWidth-8);tip.style.left=x+'px';tip.style.top=(e.pageY-34)+'px'}
+document.addEventListener('pointermove',e=>{const t=e.target.closest('[data-tip]');if(t)tipOn(e,t.getAttribute('data-tip'));else tip.style.display='none'});
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim()||v;
+function nice(max){const p=Math.pow(10,Math.floor(Math.log10(max||1)));const n=max/p;return (n<=1?1:n<=2?2:n<=5?5:10)*p}
+function stackCols(s,W,H,labels,series,opt={}){
+ const pad={l:W<420?8:52,r:8,t:10,b:26};const iw=W-pad.l-pad.r,ih=H-pad.t-pad.b;
+ const tots=labels.map((_,i)=>series.reduce((p,se)=>p+se.v[i],0));const mx=nice(Math.max(...tots,1));
+ const bw=iw/labels.length;let g='';
+ if(W>=420)for(let k=0;k<=4;k++){const y=pad.t+ih-ih*k/4;g+=`<line x1="${pad.l}" x2="${W-pad.r}" y1="${y}" y2="${y}" stroke="${css('--line')}"/><text x="${pad.l-6}" y="${y+4}" text-anchor="end" font-size="11" fill="${css('--mute')}">${f(mx*k/4)}</text>`}
+ labels.forEach((lb,i)=>{let y0=pad.t+ih;series.forEach(se=>{const h=ih*se.v[i]/mx;if(h>0){y0-=h;g+=`<rect x="${pad.l+i*bw+bw*.16}" y="${y0}" width="${bw*.68}" height="${h}" fill="${se.c}" ${se.o?'opacity="'+se.o+'"':''} data-tip="${esc(lb+' · '+se.n+' '+f(se.v[i])+'포')}"/>`}});
+  g+=`<text x="${pad.l+i*bw+bw/2}" y="${H-8}" text-anchor="middle" font-size="${W<520?10:12}" fill="${css('--mute')}">${esc(W<520?lb.replace('월',''):lb)}</text>`});
+ s.innerHTML=g}
+
+function setStatus(){
+ $('#sDot').className='dot'+(SRC.live?' live':'');$('#sSrc').textContent=SRC.label;
+ $('#sTime').textContent=SRC.at?'갱신 '+new Date(SRC.at).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}):'';
+ $('#sRows').textContent=M?`${M.year}년 주문 ${f(M.rows)}행 · 마지막 납품일 ${M.last}`:''}
+
+function render(){
+ if(!RAW)return;M=compute(RAW);setStatus();DRAW.length=0;ro.disconnect();
+ const y=M.year,ach=pc(M.estT,M.p26T),yy=chg(M.estT,M.p25T);
+ $('#headline').textContent=`${y} 도로보수재 ${f(M.estT)}포 추정 — 계획의 ${ach}%`;
+ $('#lede').textContent=`${y}년 주문관리 시스템의 납품일자 기준 주문(오늘 ${today} 이후 예약분 포함)으로 계산했습니다. 남은 달은 앞뒤 달 평균으로 추정합니다. 전년 대비 ${yy}.`;
+ const k=[[f(M.estT)+'포',`${y} 연말 추정`,yy,M.estT>=M.p25T],[ach+'%','계획 달성률',`계획 ${f(M.p26T)}포`,ach>=90],[f(M.ytdT)+'포','주문 누계',`예약분 ${f(M.bookedT)}포 포함`,null],[f(M.sTon)+'톤','제설제 주문',`${M.snowSites}개 기관`,null],[f(M.custT)+'곳','도로보수재 거래처',`주문 ${f(M.ordT)}건`,null],[f(M.t27T)+'포',`${y+1} 목표`,chg(M.t27T,M.estT)+' vs 추정',true]];
+ $('#kpis').innerHTML=k.map(x=>`<div class="kpi"><b>${esc(x[0])}</b><span>${esc(x[1])}</span><br><i class="${x[3]===null?'':x[3]?'up':'dn'}">${esc(x[2])}</i></div>`).join('');
+ // 지점
+ const gap=M.p26T-M.estT;const shortBr=BR.map(b=>[b,CONF.p26[b]-M.est[b]]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]);
+ $('#hBranch').textContent=shortBr.length>1?`부족분의 ${Math.round((shortBr[0][1]+shortBr[1][1])/Math.max(gap,1)*100)}%가 ${BN[shortBr[0][0]]}·${BN[shortBr[1][0]]}에서 나왔다`:'지점별 계획 대비 실적';
+ $('#pBranch').textContent=`계획 ${f(M.p26T)}포 대비 ${gap>0?f(gap)+'포 부족':f(-gap)+'포 초과'} 예상. 막대의 노란 눈금은 올해 계획, 파란 눈금은 내년 목표입니다.`;
+ const mx=Math.max(...BR.map(b=>Math.max(CONF.p26[b],M.est[b],CONF.t27[b])))*1.05;
+ $('#lanes').innerHTML=BR.map(b=>{const a=pc(M.est[b],CONF.p26[b]);return `<div class="lane"><span class="nm">${BN[b]}</span><div class="track"><div class="fill est" style="width:${M.est[b]/mx*100}%" data-tip="${esc(BN[b]+' 연말 추정 '+f(M.est[b])+'포')}"></div><div class="fill" style="width:${M.ytd[b]/mx*100}%" data-tip="${esc(BN[b]+' 주문 누계 '+f(M.ytd[b])+'포')}"></div><div class="tick" style="left:${CONF.p26[b]/mx*100}%" data-tip="${esc('계획 '+f(CONF.p26[b])+'포')}"></div><div class="tick t27" style="left:${CONF.t27[b]/mx*100}%" data-tip="${esc('내년 목표 '+f(CONF.t27[b])+'포')}"></div></div><span class="pc ${a>=90?'g':'r'}">${a}%</span></div>`}).join('');
+ $('#tBranch').innerHTML=`<thead><tr><th>지점</th><th>${y-1} 실적</th><th>${y} 계획</th><th>${y} 추정</th><th>달성률</th><th>전년 대비</th><th>거래처</th><th>건당 평균</th></tr></thead><tbody>`+BR.map(b=>{const a=pc(M.est[b],CONF.p26[b]),c=chg(M.est[b],CONF.p25[b]);return `<tr><td class="c"><b>${BN[b]}</b></td><td>${f(CONF.p25[b])}</td><td>${f(CONF.p26[b])}</td><td><b>${f(M.est[b])}</b></td><td class="${a>=90?'g':'r'}">${a}%</td><td class="${c.startsWith('+')?'g':'r'}">${c}</td><td>${f(M.custN[b])}</td><td>${f(M.ytd[b]/Math.max(M.ordN[b],1))}</td></tr>`}).join('')+`<tr class="tot"><td class="c">합계</td><td>${f(M.p25T)}</td><td>${f(M.p26T)}</td><td>${f(M.estT)}</td><td>${ach}%</td><td>${yy}</td><td>${f(M.custT)}</td><td>${f(M.ytdT/Math.max(M.ordT,1))}</td></tr></tbody>`;
+ $('#nBranch').textContent='단위: 포. 건당 평균 = 주문 누계 ÷ 주문 건수.';
+ const sel=$('#selBr');if(!sel.options.length)sel.innerHTML=BR.map(b=>`<option value="${b}">${BN[b]}</option>`).join('');brDetail();
+ // 월별
+ const brs=FILTER==='전체'?BR:[FILTER];const L=Array.from({length:12},(_,i)=>(i+1)+'월');
+ const peak=L.map((_,i)=>brs.reduce((p,b)=>p+M.mon[b][i],0));const tot=peak.reduce((p,c)=>p+c,0);
+ $('#hMonth').textContent=`3~4월 두 달에 ${FILTER==='전체'?'연간':BN[FILTER]+' 연간'} 물량의 ${Math.round((peak[2]+peak[3])/Math.max(tot,1)*100)}%가 몰린다`;
+ $('#pMonth').textContent=`${FILTER==='전체'?'전 지점':BN[FILTER]} 기준. 최대 월은 ${peak.indexOf(Math.max(...peak))+1}월(${f(Math.max(...peak))}포). ${M.cur<=12?M.cur+'월부터는 접수분만 반영돼 있어 막대가 낮습니다.':''}`;
+ fig('#figMon',(s,W,H)=>stackCols(s,W,H,L,brs.map(b=>({n:BN[b],c:BC[b],v:M.mon[b]}))));
+ $('#lgMon').innerHTML=brs.map(b=>`<span><i style="background:${BC[b]}"></i>${BN[b]}</span>`).join('');
+ fig('#figCum',(s,W,H)=>{const pad={l:W<420?8:56,r:12,t:12,b:26};const iw=W-pad.l-pad.r,ih=H-pad.t-pad.b;const plan=brs.reduce((p,b)=>p+CONF.p26[b],0);
+  let a=0;const act=L.map((_,i)=>a+=brs.reduce((p,b)=>p+M.mon[b][i],0));const pl=L.map((_,i)=>plan*(i+1)/12);const mx=nice(Math.max(plan,...act));
+  const X=i=>pad.l+iw*(i+.5)/12,Yv=v=>pad.t+ih-ih*v/mx;let g='';
+  if(W>=420)for(let k=0;k<=4;k++){const yy=Yv(mx*k/4);g+=`<line x1="${pad.l}" x2="${W-pad.r}" y1="${yy}" y2="${yy}" stroke="${css('--line')}"/><text x="${pad.l-6}" y="${yy+4}" text-anchor="end" font-size="11" fill="${css('--mute')}">${f(mx*k/4)}</text>`}
+  g+=`<polyline points="${pl.map((v,i)=>X(i)+','+Yv(v)).join(' ')}" fill="none" stroke="#f2b705" stroke-width="3" stroke-dasharray="7 5"/>`;
+  const lastI=Math.min(11,Math.max(0,M.cur-2));
+  g+=`<polyline points="${act.slice(0,lastI+1).map((v,i)=>X(i)+','+Yv(v)).join(' ')}" fill="none" stroke="${css('--ink')}" stroke-width="3"/>`;
+  act.slice(0,lastI+1).forEach((v,i)=>g+=`<circle cx="${X(i)}" cy="${Yv(v)}" r="5" fill="${css('--ink')}" data-tip="${esc((i+1)+'월 누적 '+f(v)+'포 / 계획 '+f(pl[i])+'포')}"/>`);
+  L.forEach((lb,i)=>{if(W>=520||i%2===0)g+=`<text x="${X(i)}" y="${H-8}" text-anchor="middle" font-size="11" fill="${css('--mute')}">${i+1}월</text>`});s.innerHTML=g;
+  $('#nCum').textContent=`${lastI+1}월 기준 누적 ${f(act[lastI])}포, 같은 시점 계획 진도 ${f(pl[lastI])}포 (${pc(act[lastI],pl[lastI])}%).`});
+ // 채널·품목
+ $('#chBars').innerHTML=BR.map(b=>{const c=M.ch[b],t=c.관급+c.사급+c.수출||1;const g25=CONF.c25[b];const r25=pc(g25[0],g25[0]+g25[1]+g25[2]);return `<div style="margin:12px 0"><div style="display:flex;justify-content:space-between;font-size:14px"><b>${BN[b]}</b><span style="color:var(--mute)">관급 ${Math.round(c.관급/t*100)}% · 전년 ${Math.round(r25)}%</span></div><div style="display:flex;height:22px;border-radius:6px;overflow:hidden;margin-top:4px"><div style="width:${c.관급/t*100}%;background:var(--blue)" data-tip="${esc('관급 '+f(c.관급)+'포')}"></div><div style="width:${c.사급/t*100}%;background:var(--yel)" data-tip="${esc('사급 '+f(c.사급)+'포')}"></div><div style="width:${c.수출/t*100}%;background:var(--asph)" data-tip="${esc('수출 '+f(c.수출)+'포')}"></div></div></div>`}).join('');
+ const ps=Object.keys(M.prod).sort((a,b)=>M.prod[b]-M.prod[a]);const pmx=Math.max(...ps.flatMap(p=>BR.map(b=>M.pxb[p][b]||0)),1);
+ $('#hMix').textContent=ps.length?`${ps[0]} 한 규격이 ${Math.round(M.prod[ps[0]]/M.ytdT*100)}%를 차지한다`:'채널과 품목 구성';
+ $('#tMix').innerHTML=`<thead><tr><th>품목</th>${BR.map(b=>`<th>${BN[b]}</th>`).join('')}<th>합계</th><th>비중</th></tr></thead><tbody>`+ps.map(p=>`<tr><td class="l"><b>${esc(p)}</b></td>${BR.map(b=>{const v=M.pxb[p][b]||0;return `<td style="background:${v?`color-mix(in srgb,#3a6ea5 ${Math.round(8+v/pmx*60)}%,transparent)`:'transparent'}">${v?f(v):'·'}</td>`}).join('')}<td><b>${f(M.prod[p])}</b></td><td>${pc(M.prod[p],M.ytdT)}%</td></tr>`).join('')+'</tbody>';
+ renderCust();
+ // 제설제
+ $('#hSnow').textContent=M.sTon?`첫 납품 이후 ${f(M.sTon)}톤 — 생산계획 ${CONF.snowPlan}톤의 ${pc(M.sTon,CONF.snowPlan)}%`:'친환경 제설제';
+ $('#pSnow').textContent=M.sTon?`${M.sFirst} 첫 납품, 주문 ${M.snowN}건, ${M.snowSites}개 기관. 본사 접수 비중 ${pc(RAW.filter(r=>r.y===M.year&&r.cat==='snow'&&r.br==='본사').reduce((p,r)=>p+r.qty,0),RAW.filter(r=>r.y===M.year&&r.cat==='snow').reduce((p,r)=>p+r.qty,0))}%.`:'올해 제설제 주문이 아직 없습니다.';
+ fig('#figSnow',(s,W,H)=>{const d=M.sCum;if(!d.length){s.innerHTML='';return}const pad={l:W<420?8:44,r:14,t:14,b:26};const iw=W-pad.l-pad.r,ih=H-pad.t-pad.b;
+  const t0=new Date(d[0].d).getTime(),t1=Math.max(new Date(d[d.length-1].d).getTime(),t0+864e5);const mx=nice(Math.max(CONF.snowPlan,d[d.length-1].v));
+  const X=t=>pad.l+iw*(t-t0)/(t1-t0),Yv=v=>pad.t+ih-ih*v/mx;let g='';
+  if(W>=420)for(let k=0;k<=4;k++){const yy=Yv(mx*k/4);g+=`<line x1="${pad.l}" x2="${W-pad.r}" y1="${yy}" y2="${yy}" stroke="${css('--line')}"/><text x="${pad.l-6}" y="${yy+4}" text-anchor="end" font-size="11" fill="${css('--mute')}">${f(mx*k/4)}</text>`}
+  g+=`<line x1="${pad.l}" x2="${W-pad.r}" y1="${Yv(CONF.snowPlan)}" y2="${Yv(CONF.snowPlan)}" stroke="#f2b705" stroke-width="2.5" stroke-dasharray="7 5"/><text x="${W-pad.r}" y="${Yv(CONF.snowPlan)-6}" text-anchor="end" font-size="12" fill="${css('--ink')}">생산계획 ${CONF.snowPlan}톤</text>`;
+  let path='';d.forEach((p,i)=>{const x=X(new Date(p.d).getTime()),yv=Yv(p.v);path+=(i?`H${x}V${yv}`:`M${x},${Yv(0)}V${yv}`)});
+  g+=`<path d="${path}H${W-pad.r}" fill="none" stroke="${css('--blue')}" stroke-width="3"/>`;
+  d.forEach(p=>g+=`<circle cx="${X(new Date(p.d).getTime())}" cy="${Yv(p.v)}" r="4" fill="${css('--blue')}" data-tip="${esc(p.d+' 누적 '+f(p.v)+'톤')}"/>`);
+  g+=`<text x="${pad.l}" y="${H-8}" font-size="11" fill="${css('--mute')}">${esc(d[0].d.slice(5))}</text><text x="${W-pad.r}" y="${H-8}" text-anchor="end" font-size="11" fill="${css('--mute')}">${esc(d[d.length-1].d.slice(5))}</text>`;s.innerHTML=g});
+ const sp=Object.entries(M.sSpec).sort((a,b)=>b[1]-a[1]);const smx=Math.max(...sp.map(x=>x[1]),1);
+ $('#snowSpec').innerHTML=sp.map(([k,v])=>`<div class="lane" style="margin:6px 0;grid-template-columns:7.5em minmax(0,1fr) 4.5em"><span style="font-size:14px">${esc(k.replace('DHECO-JS ',''))}</span><div class="track" style="height:18px"><div class="fill" style="width:${v/smx*100}%;background:var(--blue)"></div></div><span class="pc">${f(v)}톤</span></div>`).join('');
+ $('#tSnow').innerHTML=`<thead><tr><th>기관</th><th>톤</th><th>첫 납품</th></tr></thead><tbody>`+M.sSite.slice(0,15).map(s=>`<tr><td class="l">${esc(s.site)}</td><td><b>${(Math.round(s.ton*10)/10).toLocaleString('ko-KR')}</b></td><td class="c">${esc(s.d.slice(5))}</td></tr>`).join('')+'</tbody>';
+ // 2027
+ $('#hPlan').textContent=`${y+1} 도로보수재 ${f(M.t27T)}포 — 올해 추정보다 ${chg(M.t27T,M.estT)}`;
+ $('#tPlan').innerHTML=`<thead><tr><th>지점</th><th>${y} 추정</th><th>${y+1} 목표</th><th>증감</th></tr></thead><tbody>`+BR.map(b=>`<tr><td class="c"><b>${BN[b]}</b></td><td>${f(M.est[b])}</td><td><input data-t27="${b}" inputmode="numeric" value="${CONF.t27[b]}" aria-label="${BN[b]} 목표" style="width:7.5em;min-height:40px;text-align:right;border:1px solid var(--line);border-radius:8px;padding:0 8px;background:var(--bg);color:var(--ink)"></td><td class="${M.est[b]<=CONF.t27[b]?'g':'r'}">${chg(CONF.t27[b],M.est[b])}</td></tr>`).join('')+`<tr class="tot"><td class="c">합계</td><td>${f(M.estT)}</td><td>${f(M.t27T)}</td><td>${chg(M.t27T,M.estT)}</td></tr></tbody>`;
+ $('#nPlan').textContent=`${y-1}년 실적 ${f(M.p25T)}포 대비 ${chg(M.t27T,M.p25T)}. 값을 고치면 바로 저장됩니다.`;
+ $('#goals').innerHTML=[['도로보수재',f(M.t27T)+'포',`${y} 추정 대비 ${chg(M.t27T,M.estT)}`],['친환경 제설제',f(CONF.snow27)+'톤','1~3월 시즌 잔여 + 10~12월 시즌 공급'],['아스팔트 프라이머',f(CONF.primer27)+'L','4월 공장 가동 → 5월 출하, 월 180,000L 능력']].map(g=>`<div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--line)"><span><b>${g[0]}</b><br><small style="color:var(--mute)">${g[2]}</small></span><b style="font-size:24px;white-space:nowrap">${g[1]}</b></div>`).join('');
+ const rk=BR.map(b=>[b,pc(M.est[b],CONF.p26[b]),chg(M.est[b],CONF.p25[b])]).sort((a,b)=>b[1]-a[1]);
+ $('#diag').innerHTML=`<b>진단</b><br>잘한 지점: ${rk.slice(0,2).map(x=>esc(`${BN[x[0]]}(달성 ${x[1]}%, 전년 ${x[2]})`)).join(', ')}<br>점검할 지점: ${rk.slice(-2).reverse().map(x=>esc(`${BN[x[0]]}(달성 ${x[1]}%, 전년 ${x[2]})`)).join(', ')}<br>휴면 경보 거래처 ${M.dorm.length}곳, 신규 거래처 ${M.nw.length}곳`;
+ document.querySelectorAll('[data-t27]').forEach(inp=>inp.addEventListener('change',()=>{const v=parseInt(inp.value.replace(/\D/g,''),10);if(v>0){CONF.t27[inp.dataset.t27]=v;store.set('conf',CONF);render()}}));
+ // 관찰 등록
+ ['#figMon','#figCum','#figSnow','#figBr'].forEach(id=>ro.observe($(id)));
+}
+function brDetail(){
+ const b=$('#selBr').value||BR[0];const L=Array.from({length:12},(_,i)=>(i+1)+'월');
+ fig('#figBr',(s,W,H)=>stackCols(s,W,H,L,[{n:'실적',c:BC[b]==='#8a8f98'?'#5d6470':BC[b],v:M.mon[b]},{n:'추정',c:'#8a8f98',o:.45,v:M.estMon[b].map((v,i)=>Math.max(0,v-M.mon[b][i]))}]));
+ const top=M.cust.filter(c=>c.br===b).slice(0,8);
+ $('#tBrTop').innerHTML=`<thead><tr><th>거래처</th><th>포</th><th>건</th><th>최근</th></tr></thead><tbody>`+top.map(c=>`<tr><td class="l">${esc(c.site)}</td><td><b>${f(c.qty)}</b></td><td>${c.n}</td><td class="c">${esc(c.last.slice(5))}</td></tr>`).join('')+'</tbody>';
+ const c=M.ch[b],t=c.관급+c.사급+c.수출||1;
+ $('#nBr').textContent=`${BN[b]}: 주문 누계 ${f(M.ytd[b])}포 · 연말 추정 ${f(M.est[b])}포 · 거래처 ${M.custN[b]}곳 · 관급 ${Math.round(c.관급/t*100)}% · 상위 3곳 비중 ${pc(top.slice(0,3).reduce((p,x)=>p+x.qty,0),M.ytd[b])}%`}
+function renderCust(){
+ const q=$('#q').value.trim();let list=M.cust;if(FILTER!=='전체')list=list.filter(c=>c.br===FILTER);if(q)list=list.filter(c=>c.site.includes(q));
+ $('#hCust').textContent=`상위 20곳이 물량의 ${pc(M.cust.slice(0,20).reduce((p,c)=>p+c.qty,0),M.ytdT)}%를 차지한다`;
+ $('#pCust').textContent=`도로보수재 거래처 ${f(M.custT)}곳. 휴면 경보는 마지막 납품 후 ${CONF.dormDays}일이 지났고 올해 ${f(CONF.dormMin)}포 이상 받은 곳입니다.`;
+ $('#tCust').innerHTML=`<thead><tr><th>#</th><th>거래처</th><th>지점</th><th>구분</th><th>포</th><th>건</th><th>최근 납품</th></tr></thead><tbody>`+list.slice(0,20).map((c,i)=>`<tr><td class="c">${i+1}</td><td class="l">${esc(c.site)}</td><td class="c">${esc(BN[c.br]||c.br)}</td><td class="c">${c.ch}</td><td><b>${f(c.qty)}</b></td><td>${c.n}</td><td class="c">${esc(c.last.slice(5))}</td></tr>`).join('')+'</tbody>';
+ $('#dormRule').textContent=`(${CONF.dormDays}일 이상 무주문 · ${f(CONF.dormMin)}포 이상)`;
+ const dl=(FILTER==='전체'?M.dorm:M.dorm.filter(c=>c.br===FILTER)).slice(0,10);
+ $('#tDorm').innerHTML=dl.length?`<thead><tr><th>거래처</th><th>지점</th><th>올해 포</th><th>마지막</th></tr></thead><tbody>`+dl.map(c=>`<tr><td class="l">${esc(c.site)}</td><td class="c">${esc(BN[c.br]||c.br)}</td><td>${f(c.qty)}</td><td class="c r">${esc(c.last.slice(5))}</td></tr>`).join('')+'</tbody>':'<tbody><tr><td class="l">조건에 해당하는 거래처가 없습니다.</td></tr></tbody>';
+ const nl=(FILTER==='전체'?M.nw:M.nw.filter(c=>c.br===FILTER)).slice(0,8);
+ $('#tNew').innerHTML=nl.length?`<thead><tr><th>거래처</th><th>지점</th><th>포</th><th>첫 주문</th></tr></thead><tbody>`+nl.map(c=>`<tr><td class="l">${esc(c.site)}</td><td class="c">${esc(BN[c.br]||c.br)}</td><td>${f(c.qty)}</td><td class="c g">${esc(c.first.slice(5))}</td></tr>`).join('')+'</tbody>':'<tbody><tr><td class="l">최근 90일 신규 거래처가 없습니다.</td></tr></tbody>'}
+
+/* ---------- 필터·입력 ---------- */
+$('#fbar').insertAdjacentHTML('beforeend',['전체',...BR].map(b=>`<button class="chip" type="button" data-f="${b}" aria-pressed="${b==='전체'}">${b==='전체'?'전체':BN[b]}</button>`).join(''));
+$('#fbar').addEventListener('click',e=>{const t=e.target.closest('[data-f]');if(!t)return;FILTER=t.dataset.f;document.querySelectorAll('[data-f]').forEach(c=>c.setAttribute('aria-pressed',c===t));render()});
+$('#selBr').addEventListener('change',()=>{brDetail()});
+$('#q').addEventListener('input',()=>renderCust());
+
+function confForm(){
+ const row=(lab,key)=>`<tr><td class="l"><b>${lab}</b></td>${BR.map(b=>`<td><input data-k="${key}" data-b="${b}" inputmode="numeric" value="${CONF[key][b]}" style="width:6.5em;min-height:38px;text-align:right;border:1px solid var(--line);border-radius:8px;padding:0 6px;background:var(--bg);color:var(--ink)"></td>`).join('')}</tr>`;
+ $('#confForm').innerHTML=`<div class="scroll"><table><thead><tr><th>항목</th>${BR.map(b=>`<th>${BN[b]}</th>`).join('')}</tr></thead><tbody>${row('전년 실적','p25')}${row('올해 계획','p26')}${row('내년 목표','t27')}</tbody></table></div>
+ <div style="display:flex;flex-wrap:wrap;gap:14px;margin-top:12px;font-size:14px">${[['snowPlan','제설제 올해 생산계획(톤)'],['snow27','제설제 내년 목표(톤)'],['primer27','프라이머 내년 목표(L)'],['dormDays','휴면 기준(일)'],['dormMin','휴면 최소 물량(포)']].map(([k,l])=>`<label>${l}<br><input data-s="${k}" inputmode="numeric" value="${CONF[k]}" style="width:9em;min-height:40px;border:1px solid var(--line);border-radius:8px;padding:0 8px;background:var(--bg);color:var(--ink)"></label>`).join('')}</div>`}
+$('#bConf').addEventListener('click',()=>{document.querySelectorAll('[data-k]').forEach(i=>{const v=parseInt(i.value.replace(/\D/g,''),10);if(v>=0)CONF[i.dataset.k][i.dataset.b]=v});document.querySelectorAll('[data-s]').forEach(i=>{const v=parseInt(i.value.replace(/\D/g,''),10);if(v>=0)CONF[i.dataset.s]=v});store.set('conf',CONF);render();msg('기준값을 저장했습니다.')});
+$('#bConfReset').addEventListener('click',()=>{CONF=structuredClone(DEF);store.del('conf');confForm();render();msg('기준값을 기본값으로 되돌렸습니다.')});
+
+/* ---------- 데이터 원천: 주문관리 시스템 ---------- */
+function load(aoa,src){try{const rows=parseAOA(aoa);RAW=rows;SRC=src;if(!rows.length){msg('선택한 연도에 주문이 없습니다.');}render();return true}catch(e){msg('데이터를 읽지 못했습니다: '+e.message);return false}}
+function loadScript(u){return new Promise((ok,no)=>{if(document.querySelector(`script[src="${u}"]`))return ok();const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=()=>no(new Error('라이브러리를 불러오지 못했습니다'));document.head.appendChild(s)})}
+let YEAR=+today.slice(0,4),busy=false,again=false,es=null;
+async function fetchOrders(){
+ if(busy){again=true;return}busy=true;
+ try{const r=await fetch('/api/dashboard/orders?year='+YEAR,{cache:'no-store',credentials:'same-origin'});
+  if(r.status===401){location.href='/login';return}
+  if(r.status===403){msg('본사·관리자 계정만 볼 수 있습니다.');return}
+  const j=await r.json();if(!j.success)throw new Error(j.error||'조회 실패');
+  const sel=$('#selYear');if(sel.options.length!==j.years.length){sel.innerHTML=j.years.map(y=>`<option value="${y}">${y}년</option>`).join('');}sel.value=String(j.year);
+  CONF.year=j.year;load(j.rows,{kind:'system',label:'주문관리 시스템 실시간',at:Date.parse(j.generatedAt),live:!!es&&es.readyState===1});
+  $('#liveMsg').textContent=`${j.year}년 주문 ${f(j.orders)}건(${f(j.rows.length-1)}행)을 ${new Date(j.generatedAt).toLocaleTimeString('ko-KR')}에 읽었습니다. ${es&&es.readyState===1?'실시간 연결 중입니다.':'실시간 연결이 끊겨 1분마다 다시 읽습니다.'}`;
+ }catch(e){msg('주문 데이터를 불러오지 못했습니다: '+e.message);$('#liveMsg').textContent='연결 실패: '+e.message}
+ finally{busy=false;if(again){again=false;setTimeout(fetchOrders,300)}}}
+let deb=null;const soon=()=>{clearTimeout(deb);deb=setTimeout(fetchOrders,1500)};
+function live(){
+ try{es=new EventSource('/api/orders/stream');
+  es.addEventListener('connected',()=>{SRC.live=true;setStatus()});
+  es.addEventListener('orderChange',soon);
+  es.onerror=()=>{SRC.live=false;setStatus()};}catch(e){es=null}}
+setInterval(()=>{if(document.visibilityState==='visible'&&(!es||es.readyState!==1))fetchOrders()},60000);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')soon()});
+$('#selYear').addEventListener('change',e=>{YEAR=+e.target.value;fetchOrders()});
+
+/* ---------- 내보내기 ---------- */
+async function save(name,data){const u=URL.createObjectURL(data);const a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);msg(name+' 파일을 내려받았습니다.')}
+$('#bPrint').addEventListener('click',()=>{DRAW.forEach(fn=>fn());window.print()});
+$('#bPpt').addEventListener('click',async()=>{if(!M)return;const b=$('#bPpt');b.disabled=true;msg('PPT를 만드는 중…');
+ try{await loadScript('https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js');const blob=await window.buildDeck(M,CONF,SRC,today);await save(`${M.year+1}년 사업계획 (다현산업).pptx`,blob)}catch(e){console.error(e);msg('PPT를 만들지 못했습니다: '+e.message)}finally{b.disabled=false}});
+$('#bPdf').addEventListener('click',async()=>{if(!M)return;const b=$('#bPdf');b.disabled=true;msg('PDF를 만드는 중… 섹션마다 한 장씩 담습니다.');
+ const root=document.documentElement,prev=root.getAttribute('data-theme');
+ try{await loadScript('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js');await loadScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
+  root.setAttribute('data-theme','light');DRAW.forEach(fn=>fn());await new Promise(r=>setTimeout(r,150));
+  const {jsPDF}=window.jspdf;const pdf=new jsPDF({orientation:'landscape',unit:'mm',format:'a4'});const PW=297,PH=210,mg=8;
+  const parts=[$('#top'),...document.querySelectorAll('main .sec:not(#s-data)')];
+  for(let i=0;i<parts.length;i++){const cv=await html2canvas(parts[i],{scale:1.6,backgroundColor:'#ffffff',useCORS:true,windowWidth:1280});
+   const r=Math.min((PW-2*mg)/cv.width,(PH-2*mg-6)/cv.height);const w=cv.width*r,h=cv.height*r;if(i)pdf.addPage();
+   pdf.addImage(cv.toDataURL('image/jpeg',0.9),'JPEG',(PW-w)/2,mg,w,h);pdf.setFontSize(8);pdf.setTextColor(140);pdf.text(`${i+1} / ${parts.length}`,PW-mg,PH-4,{align:'right'})}
+  await save(`${M.year} 영업현황 (다현산업).pdf`,pdf.output('blob'))}catch(e){console.error(e);msg('PDF를 만들지 못했습니다: '+e.message)}
+ finally{if(prev)root.setAttribute('data-theme',prev);else root.removeAttribute('data-theme');DRAW.forEach(fn=>fn());b.disabled=false}});
+
+/* ---------- 시작 ---------- */
+CONF.year=0;confForm();live();fetchOrders();
+}
+</script>
+<script src="/dashboard/deck.js"></script>
+</body>
+</html>
